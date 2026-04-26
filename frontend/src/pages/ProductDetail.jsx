@@ -59,7 +59,7 @@ export default function ProductDetail() {
             <div>
               {product.imageUrl && (
                 <img
-                  src={`http://localhost:8080/api${product.imageUrl}`}
+                  src={`/api${product.imageUrl}`}
                   alt={product.title}
                   className="w-full h-96 object-cover rounded-lg"
                 />

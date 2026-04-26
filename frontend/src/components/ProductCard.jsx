@@ -9,7 +9,7 @@ export default function ProductCard({ product, onClick }) {
       {/* Image */}
       {product.imageUrl && (
         <img
-          src={`http://localhost:8080/api${product.imageUrl}`}
+          src={`/api${product.imageUrl}`}
           alt={product.title}
           className="w-full h-48 object-cover"
         />
