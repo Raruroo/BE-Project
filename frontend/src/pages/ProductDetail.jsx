@@ -10,6 +10,14 @@ export default function ProductDetail() {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+      return;
+    }
+    navigate('/');
+  };
+
   useEffect(() => {
     loadProductDetail();
   }, [id]);
@@ -44,16 +52,19 @@ export default function ProductDetail() {
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen py-8">
+    <div className="min-h-screen bg-transparent py-8">
       <div className="max-w-4xl mx-auto px-4">
         <button
-          onClick={() => navigate(-1)}
-          className="mb-6 text-blue-600 hover:underline flex items-center gap-2"
+          onClick={handleBack}
+          className="interactive mb-6 inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 font-semibold text-slate-700 shadow-sm hover:border-blue-300 hover:text-blue-700 hover:shadow"
         >
-          ← Kembali
+          <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Kembali ke daftar barang
         </button>
 
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
+        <div className="panel overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-6">
             {/* Image */}
             <div>
@@ -61,7 +72,7 @@ export default function ProductDetail() {
                 <img
                   src={`/api${product.imageUrl}`}
                   alt={product.title}
-                  className="w-full h-96 object-cover rounded-lg"
+                  className="h-96 w-full rounded-xl object-cover shadow-sm"
                 />
               )}
             </div>
@@ -70,8 +81,8 @@ export default function ProductDetail() {
             <div className="space-y-4">
               <h1 className="text-4xl font-bold">{product.title}</h1>
 
-              <div className="text-4xl font-bold text-blue-600">
-                Rp {product.price?.toLocaleString('id-ID')}
+              <div className="text-4xl font-extrabold text-blue-700">
+                {formatCurrency(product.price || 0)}
               </div>
 
               <div className="border-t pt-4">
@@ -80,9 +91,9 @@ export default function ProductDetail() {
                   <span className="font-semibold">{product.sellerName}</span>
                 </p>
                 <p className="text-gray-700 mb-1">
-                  📱 <span className="font-mono">{product.sellerPhone}</span>
+                  <span className="font-mono">{product.sellerPhone}</span>
                 </p>
-                <p className="text-gray-700">📍 {product.location}</p>
+                <p className="text-gray-700">{product.location}</p>
               </div>
 
               <div className="border-t pt-4">
@@ -98,15 +109,15 @@ export default function ProductDetail() {
                     href={`https://wa.me/${product.sellerPhone?.replace(/\D/g, '')}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition text-center"
+                    className="btn-like flex-1 rounded-xl bg-emerald-600 py-3 text-center font-semibold text-white shadow-sm hover:bg-emerald-700 hover:shadow-lg"
                   >
-                    💬 Hubungi via WhatsApp
+                    Hubungi via WhatsApp
                   </a>
                   <a
                     href={`tel:${product.sellerPhone}`}
-                    className="flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition text-center"
+                    className="btn-like flex-1 rounded-xl bg-blue-600 py-3 text-center font-semibold text-white shadow-sm hover:bg-blue-700 hover:shadow-lg"
                   >
-                    📞 Hubungi
+                    Hubungi via Telepon
                   </a>
                 </div>
               </div>

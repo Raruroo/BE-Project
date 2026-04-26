@@ -38,11 +38,11 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
+    <nav className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 shadow-sm backdrop-blur">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link to="/" className="text-2xl font-bold text-blue-600">
+          <Link to="/" className="interactive text-2xl font-extrabold tracking-tight text-slate-800 hover:text-blue-600">
             Marketplace
           </Link>
 
@@ -71,7 +71,7 @@ export default function Navbar() {
                 </NavLink>
                 <button
                   onClick={handleLogout}
-                  className="inline-flex items-center rounded-full px-4 py-2 text-sm font-medium text-gray-700 transition-all duration-200 hover:bg-red-50 hover:text-red-600"
+                  className="inline-flex items-center rounded-full px-4 py-2 text-sm font-medium text-gray-700 transition-all duration-200 hover:bg-red-50 hover:text-red-600 hover:shadow-sm"
                 >
                   Logout
                 </button>
@@ -96,7 +96,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-gray-700"
+            className="interactive rounded-xl p-2 text-gray-700 hover:bg-slate-100 md:hidden"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             <svg

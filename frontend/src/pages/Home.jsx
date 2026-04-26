@@ -47,23 +47,24 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="min-h-screen bg-transparent">
       {/* Search Section */}
-      <div className="bg-white shadow-md py-6">
+      <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 py-10 text-white shadow-lg">
         <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-3xl font-bold mb-4">Temukan Barang Bekas Favorit Anda</h1>
+          <h1 className="mb-2 text-3xl font-extrabold md:text-4xl">Temukan Barang Bekas Favorit Anda</h1>
+          <p className="mb-6 text-blue-50">Marketplace kampus dengan transaksi lebih cepat, aman, dan transparan.</p>
           
-          <form onSubmit={handleSearch} className="flex gap-2">
+          <form onSubmit={handleSearch} className="flex flex-col gap-2 sm:flex-row">
             <input
               type="text"
               value={searchKeyword}
               onChange={(e) => setSearchKeyword(e.target.value)}
               placeholder="Cari barang..."
-              className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="flex-1 rounded-xl border border-white/30 bg-white px-4 py-3 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-300"
             />
             <button
               type="submit"
-              className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
+              className="btn-like rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white hover:bg-slate-800"
             >
               Cari
             </button>
@@ -74,7 +75,7 @@ export default function Home() {
                   setSearchKeyword('');
                   loadProducts();
                 }}
-                className="bg-gray-400 text-white px-6 py-2 rounded-lg hover:bg-gray-500 transition"
+                className="btn-like rounded-xl bg-white/20 px-6 py-3 font-semibold text-white hover:bg-white/30"
               >
                 Reset
               </button>
@@ -86,15 +87,15 @@ export default function Home() {
       {/* Products Grid */}
       <div className="max-w-7xl mx-auto px-4 py-8">
         {loading ? (
-          <div className="text-center py-12">
+          <div className="panel text-center py-12">
             <p className="text-lg text-gray-600">Memuat data...</p>
           </div>
         ) : products.length === 0 ? (
-          <div className="text-center py-12">
+          <div className="panel text-center py-12">
             <p className="text-lg text-gray-600">Belum ada barang yang dijual</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {products.map((product) => (
               <ProductCard
                 key={product.id}

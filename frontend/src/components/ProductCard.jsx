@@ -4,14 +4,14 @@ export default function ProductCard({ product, onClick }) {
   return (
     <div
       onClick={onClick}
-      className="bg-white rounded-lg shadow-md hover:shadow-lg transition cursor-pointer overflow-hidden"
+      className="product-card group cursor-pointer"
     >
       {/* Image */}
       {product.imageUrl && (
         <img
           src={`/api${product.imageUrl}`}
           alt={product.title}
-          className="w-full h-48 object-cover"
+          className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       )}
 
@@ -21,7 +21,7 @@ export default function ProductCard({ product, onClick }) {
           {product.title}
         </h3>
         
-        <p className="text-2xl font-bold text-blue-600 mb-2">
+        <p className="mb-2 text-2xl font-extrabold text-blue-700">
           Rp {product.price?.toLocaleString('id-ID')}
         </p>
 

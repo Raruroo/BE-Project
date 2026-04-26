@@ -73,7 +73,7 @@ export default function Sell() {
   return (
     <div className="bg-gray-50 min-h-screen py-8">
       <div className="max-w-2xl mx-auto px-4">
-        <div className="bg-white rounded-lg shadow-md p-8">
+        <div className="panel p-8">
           <h1 className="text-3xl font-bold mb-6">Jual Barang Anda</h1>
 
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -167,14 +167,14 @@ export default function Sell() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-1 bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition disabled:bg-gray-400"
+                className="btn-primary flex-1"
               >
                 {loading ? 'Memproses...' : 'Jual Sekarang'}
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="flex-1 bg-gray-400 text-white py-2 rounded-lg font-semibold hover:bg-gray-500 transition"
+                className="btn-secondary flex-1"
               >
                 Batal
               </button>

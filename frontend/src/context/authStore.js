@@ -1,14 +1,22 @@
 import { create } from 'zustand';
 
+const getStoredToken = (key) =>
+  sessionStorage.getItem(key) || localStorage.getItem(key);
+
 export const useAuthStore = create((set) => ({
   user: null,
-  accessToken: localStorage.getItem('accessToken'),
-  refreshToken: localStorage.getItem('refreshToken'),
-  isLoggedIn: !!localStorage.getItem('accessToken'),
+  accessToken: getStoredToken('accessToken'),
+  refreshToken: getStoredToken('refreshToken'),
+  isLoggedIn: !!getStoredToken('accessToken'),
 
-  setAuth: (user, accessToken, refreshToken) => {
-    localStorage.setItem('accessToken', accessToken);
-    localStorage.setItem('refreshToken', refreshToken);
+  setAuth: (user, accessToken, refreshToken, rememberMe = true) => {
+    const storage = rememberMe ? localStorage : sessionStorage;
+    const otherStorage = rememberMe ? sessionStorage : localStorage;
+
+    otherStorage.removeItem('accessToken');
+    otherStorage.removeItem('refreshToken');
+    storage.setItem('accessToken', accessToken);
+    storage.setItem('refreshToken', refreshToken);
     set({ user, accessToken, refreshToken, isLoggedIn: true });
   },
 
@@ -17,12 +25,17 @@ export const useAuthStore = create((set) => ({
   logout: () => {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('refreshToken');
+    sessionStorage.removeItem('accessToken');
+    sessionStorage.removeItem('refreshToken');
     set({ user: null, accessToken: null, refreshToken: null, isLoggedIn: false });
   },
 
   setTokens: (accessToken, refreshToken) => {
-    localStorage.setItem('accessToken', accessToken);
-    localStorage.setItem('refreshToken', refreshToken);
+    const useSession = !!sessionStorage.getItem('refreshToken');
+    const storage = useSession ? sessionStorage : localStorage;
+
+    storage.setItem('accessToken', accessToken);
+    storage.setItem('refreshToken', refreshToken);
     set({ accessToken, refreshToken });
   },
 }));
