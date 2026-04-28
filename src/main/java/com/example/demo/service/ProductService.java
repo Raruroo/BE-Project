@@ -118,7 +118,7 @@ public class ProductService {
         productRepository.save(product);
     }
 
-    private ProductDto mapToDto(Product product) {
+    public ProductDto mapToDto(Product product) {
         return ProductDto.builder()
                 .id(product.getId())
                 .title(product.getTitle())

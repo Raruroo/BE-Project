@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
+import AISmartSearchBar from '../components/AISmartSearchBar';
 import { productService } from '../services';
 import { useProductStore } from '../context/productStore';
 import toast from 'react-hot-toast';
@@ -54,12 +55,18 @@ export default function Home() {
           <h1 className="mb-2 text-3xl font-extrabold md:text-4xl">Temukan Barang Bekas Favorit Anda</h1>
           <p className="mb-6 text-blue-50">Marketplace kampus dengan transaksi lebih cepat, aman, dan transparan.</p>
           
-          <form onSubmit={handleSearch} className="flex flex-col gap-2 sm:flex-row">
+          {/* AI Smart Search */}
+          <AISmartSearchBar 
+            onResults={(results) => setProducts(results)}
+          />
+
+          {/* Regular Search Fallback */}
+          <form onSubmit={handleSearch} className="flex flex-col gap-2 sm:flex-row mt-4">
             <input
               type="text"
               value={searchKeyword}
               onChange={(e) => setSearchKeyword(e.target.value)}
-              placeholder="Cari barang..."
+              placeholder="Atau cari dengan keyword biasa..."
               className="flex-1 rounded-xl border border-white/30 bg-white px-4 py-3 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-300"
             />
             <button

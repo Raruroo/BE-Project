@@ -5,6 +5,7 @@ import { productService } from '../services';
 import { useAuthStore } from '../context/authStore';
 import { useProductStore } from '../context/productStore';
 import { handleApiError } from '../utils/helpers';
+import AIDescriptionGenerator from '../components/AIDescriptionGenerator';
 
 export default function Sell() {
   const [formData, setFormData] = useState({
@@ -75,6 +76,16 @@ export default function Sell() {
       <div className="max-w-2xl mx-auto px-4">
         <div className="panel p-8">
           <h1 className="text-3xl font-bold mb-6">Jual Barang Anda</h1>
+
+          <AIDescriptionGenerator 
+            onDescriptionGenerated={(description) => {
+              setFormData({
+                ...formData,
+                description: description
+              });
+              toast.success('Deskripsi berhasil ditambahkan ke form!');
+            }}
+          />
 
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Image Upload */}

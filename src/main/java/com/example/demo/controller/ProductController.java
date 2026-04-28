@@ -1,8 +1,8 @@
 package com.example.demo.controller;
 
-import com.example.demo.dto.CreateProductDto;
-import com.example.demo.dto.ProductDto;
+import com.example.demo.dto.*;
 import com.example.demo.service.ProductService;
+import com.example.demo.service.AIService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +23,7 @@ import java.util.UUID;
 public class ProductController {
 
     private final ProductService productService;
+    private final AIService aiService;
     private static final String UPLOAD_DIR = "uploads/products/";
 
     @PostMapping
@@ -111,7 +112,48 @@ public class ProductController {
         productService.markAsSold(id, authentication.getName());
         return ResponseEntity.ok().build();
     }
+// ===== AI ENDPOINTS =====
 
+    @PostMapping("/ai/generate-description")
+    public ResponseEntity<AIGenerateDescriptionResponseDto> generateDescription(
+            @RequestBody AIGenerateDescriptionDto request) {
+        try {
+            String description = aiService.generateProductDescription(request);
+            return ResponseEntity.ok(AIGenerateDescriptionResponseDto.builder()
+                    .description(description)
+                    .build());
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @GetMapping("/search/ai")
+    public ResponseEntity<List<ProductDto>> aiSmartSearch(@RequestParam String query) {
+        try {
+            List<ProductDto> products = aiService.aiSmartSearch(query);
+            return ResponseEntity.ok(products);
+        } catch (Exception e) {
+            // Fallback to regular search
+            List<ProductDto> products = productService.searchProducts(query);
+            return ResponseEntity.ok(products);
+        }
+    }
+
+    @PostMapping("/{id}/chat")
+    public ResponseEntity<AIChatResponseDto> chatWithAI(
+            @PathVariable Long id,
+            @RequestBody AIChatRequestDto request) {
+        try {
+            String answer = aiService.answerProductQuestion(id, request);
+            return ResponseEntity.ok(AIChatResponseDto.builder()
+                    .answer(answer)
+                    .build());
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    
     private String saveProductImage(MultipartFile file) throws IOException {
         Files.createDirectories(Paths.get(UPLOAD_DIR));
         String filename = UUID.randomUUID().toString() + "_" + file.getOriginalFilename();

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import AIProductChat from '../components/AIProductChat';
 import { productService } from '../services';
 import { handleApiError, formatCurrency } from '../utils/helpers';
 
@@ -124,6 +125,13 @@ export default function ProductDetail() {
             </div>
           </div>
         </div>
+
+        {/* AI Chat Assistant */}
+        <AIProductChat 
+          productId={product.id}
+          productTitle={product.title}
+          productSpec={product.description}
+        />
       </div>
     </div>
   );
